@@ -98,12 +98,21 @@ Simple App supporting a basic REST API.  App is written in Pyton and hosted on A
     curl -X DELETE http://localhost:3000/items/{id}
     ```
 
-### Units tests
-
-
 ### Deploy
+
+#### First Deploy
+
 ```
+# Build the Lambda package
+sam build --use-container
+
+# Deploy (first time — walks you through prompts)
 sam deploy --guided
+```
+
+#### Subsequent Deploys
+```
+sam build --use-container && sam deploy
 ```
 
 

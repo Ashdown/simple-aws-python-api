@@ -4,6 +4,7 @@ version = 0.1
 
 [default.global.parameters]
 stack_name = "simple-aws-python-api"
+region = "eu-west-2"
 
 [default.build.parameters]
 cached = true
@@ -16,7 +17,8 @@ lint = true
 capabilities = "CAPABILITY_IAM"
 confirm_changeset = true
 resolve_s3 = true
-region = "eu-west-2"
+s3_prefix = "simple-aws-python-api"
+image_repositories = []
 
 [default.package.parameters]
 resolve_s3 = true
