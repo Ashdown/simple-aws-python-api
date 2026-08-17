@@ -89,13 +89,13 @@ Simple App supporting a basic REST API.  App is written in Pyton and hosted on A
     ```
 - PUT request
     ```
-    curl -X PUT http://127.0.0.1:3000/items/123 \
-      -H "Content-Type: application/json" \
-      -d '{"name": "updated widget"}'
+    curl -X PUT http://localhost:3000/items/{id} \
+      -H 'Content-Type: application/json' \
+      -d '{"name": "updated item", "price": 12.99}'
     ```
 - DELETE request
     ```
-    curl -X DELETE http://127.0.0.1:3000/items/123
+    curl -X DELETE http://localhost:3000/items/{id}
     ```
 
 ### Units tests

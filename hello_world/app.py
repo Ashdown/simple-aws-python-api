@@ -38,6 +38,26 @@ def lambda_handler(event, context):
             'body': json.dumps({'created': body}, default=decimal_default)
         }
 
+    item_id = event.get('pathParameters', {}) and event['pathParameters'].get('id')
+
+    if method == 'PUT' and item_id:
+        body = json.loads(event.get('body') or '{}', parse_float=Decimal)
+        body['id'] = item_id
+        table.put_item(Item=body)
+        return {
+            'statusCode': 200,
+            'headers': {'Content-Type': 'application/json'},
+            'body': json.dumps({'updated': body}, default=decimal_default)
+        }
+
+    if method == 'DELETE' and item_id:
+        table.delete_item(Key={'id': item_id})
+        return {
+            'statusCode': 200,
+            'headers': {'Content-Type': 'application/json'},
+            'body': json.dumps({'deleted': item_id})
+        }
+
     return {
         'statusCode': 404,
         'body': json.dumps({'error': 'Not found'})
