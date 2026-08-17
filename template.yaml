@@ -11,12 +11,32 @@ Globals:
     Timeout: 3
 
 Resources:
+  ItemsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-items"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+
   MyFunction:
     Type: AWS::Serverless::Function
     Properties:
       CodeUri: hello_world/
       Handler: app.lambda_handler
       Runtime: python3.14
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref ItemsTable
+          DYNAMODB_HOST: ""
+          DYNAMODB_PORT: ""
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ItemsTable
       Events:
         GetItems:
           Type: Api
