@@ -1,8 +1,14 @@
 import json
 import os
 import uuid
+from decimal import Decimal
 
 import boto3
+
+def decimal_default(obj):
+    if isinstance(obj, Decimal):
+        return float(obj)
+    raise TypeError
 
 dynamodb_host = os.environ.get('DYNAMODB_HOST')
 dynamodb_port = os.environ.get('DYNAMODB_PORT', '8000')
@@ -19,17 +25,17 @@ def lambda_handler(event, context):
         return {
             'statusCode': 200,
             'headers': {'Content-Type': 'application/json'},
-            'body': json.dumps({'items': result['Items']})
+            'body': json.dumps({'items': result['Items']}, default=decimal_default)
         }
 
     if method == 'POST' and path == '/items':
-        body = json.loads(event.get('body') or '{}')
+        body = json.loads(event.get('body') or '{}', parse_float=Decimal)
         body['id'] = str(uuid.uuid4())
         table.put_item(Item=body)
         return {
             'statusCode': 201,
             'headers': {'Content-Type': 'application/json'},
-            'body': json.dumps({'created': body})
+            'body': json.dumps({'created': body}, default=decimal_default)
         }
 
     return {

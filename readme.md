@@ -89,12 +89,6 @@ Simple App supporting a basic REST API.  App is written in Pyton and hosted on A
     ```
 - PUT request
     ```
-    curl -X POST http://127.0.0.1:3000/items \
-      -H "Content-Type: application/json" \
-      -d '{"name": "widget", "price": 9.99}'
-    ```
-- PUT request
-    ```
     curl -X PUT http://127.0.0.1:3000/items/123 \
       -H "Content-Type: application/json" \
       -d '{"name": "updated widget"}'
