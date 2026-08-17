@@ -45,7 +45,15 @@ Simple App supporting a basic REST API.  App is written in Pyton and hosted on A
     - "AWS Quick Start Templates"
     - "Python 3.12" (or latest available)
     - "Hello World Example"
-3.
+
+### Install libraries for unit tests
+    ```
+    python3 -m venv venv
+    source venv/bin/activate      # on Windows: venv\Scripts\activate
+    
+    pip install -r tests/requirements.txt
+    pip install -r hello_world/requirements.txt
+    ```
 
 ## Development
 
@@ -56,8 +64,32 @@ sam local start-api
 ```
 
 ### Testing with CURL
-- HEAD request: `curl -I https://127.0.0.1:3000/`
-- GET request: `curl https://127.0.0.1:3000/`
+- GET request: `curl -s http://127.0.0.1:3000/items | jq`
+- POST request
+    ```
+    curl -X POST http://127.0.0.1:3000/items \
+      -H "Content-Type: application/json" \
+      -d '{"name": "widget", "price": 9.99}'
+    ```
+- PUT request
+    ```
+    curl -X POST http://127.0.0.1:3000/items \
+      -H "Content-Type: application/json" \
+      -d '{"name": "widget", "price": 9.99}'
+    ```
+- PUT request
+    ```
+    curl -X PUT http://127.0.0.1:3000/items/123 \
+      -H "Content-Type: application/json" \
+      -d '{"name": "updated widget"}'
+    ```
+- DELETE request
+    ```
+    curl -X DELETE http://127.0.0.1:3000/items/123
+    ```
+
+### Units tests
+
 
 ### Deploy
 ```
