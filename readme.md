@@ -119,7 +119,6 @@ sam build --use-container && sam deploy
 ## Links
 - [Install Python](https://docs.python-guide.org/starting/install3/osx/)
 - [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
-- [TODO](http://www.rorydevane.com)
 
 ## Technologies Used
 - Python
