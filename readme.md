@@ -63,17 +63,17 @@ Simple App supporting a basic REST API.  App is written in Pyton and hosted on A
     ```
     docker run -p 8000:8000 amazon/dynamodb-local -jar DynamoDBLocal.jar -sharedDb
     ```
-2. Create the table
-    ```
-    AWS_ACCESS_KEY_ID=local AWS_SECRET_ACCESS_KEY=local \
-    aws dynamodb create-table \
-    --table-name local-items \
-    --attribute-definitions AttributeName=id,AttributeType=S \
-    --key-schema AttributeName=id,KeyType=HASH \
-    --billing-mode PAY_PER_REQUEST \
-    --region eu-west-2 \
-    --endpoint-url http://localhost:8000
-    ```
+   2. Create the table
+       ```
+       AWS_ACCESS_KEY_ID=local AWS_SECRET_ACCESS_KEY=local \
+       aws dynamodb create-table \
+       --table-name local-items \
+       --attribute-definitions AttributeName=id,AttributeType=S \
+       --key-schema AttributeName=id,KeyType=HASH \
+       --billing-mode PAY_PER_REQUEST \
+       --region eu-west-2 \
+       --endpoint-url http://localhost:8000
+       ```
 3. Start sam 
     ```
     sam local start-api --env-vars env.json

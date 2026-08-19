@@ -48,6 +48,11 @@ Resources:
           Properties:
             Path: /items
             Method: post
+        OptionsItems:
+          Type: Api
+          Properties:
+            Path: /items
+            Method: options
         UpdateItem:
           Type: Api
           Properties:
@@ -58,6 +63,11 @@ Resources:
           Properties:
             Path: /items/{id}
             Method: delete
+        OptionsItem:
+          Type: Api
+          Properties:
+            Path: /items/{id}
+            Method: options
 
 Outputs:
   # ServerlessRestApi is an implicit API created out of Events key under Serverless::Function
